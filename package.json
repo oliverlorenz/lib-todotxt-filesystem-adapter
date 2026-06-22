@@ -17,6 +17,7 @@
   "scripts": {
     "build": "npm run clean && tsc",
     "check:all": "npm run git-hook:pre-push && npm run git-hook:pre-commit",
+    "ci:audit": "npm audit --omit=dev --audit-level=high",
     "clean": "del-cli ./dist",
     "git-hook:pre-commit": "npm test",
     "git-hook:pre-push": "npm run lint:eslint && npm run lint:prettier && npm test",
