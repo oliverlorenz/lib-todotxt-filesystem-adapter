@@ -1,5 +1,5 @@
 {
-  "name": "@oliverlorenz/lib-todotxt-filesystem-port",
+  "name": "@oliverlorenz/lib-todotxt-filesystem-adapter",
   "version": "1.0.0",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
@@ -38,7 +38,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/oliverlorenz/lib-todotxt-filesystem-port.git"
+    "url": "git+https://github.com/oliverlorenz/lib-todotxt-filesystem-adapter.git"
   },
   "keywords": [
     "todotxt",
@@ -51,9 +51,9 @@
   "author": "",
   "license": "ISC",
   "bugs": {
-    "url": "https://github.com/oliverlorenz/lib-todotxt-filesystem-port/issues"
+    "url": "https://github.com/oliverlorenz/lib-todotxt-filesystem-adapter/issues"
   },
-  "homepage": "https://github.com/oliverlorenz/lib-todotxt-filesystem-port#readme",
+  "homepage": "https://github.com/oliverlorenz/lib-todotxt-filesystem-adapter#readme",
   "description": "Node.js file-system adapter implementing the TodoTxtStorage port of @oliverlorenz/lib-todotxt.",
   "engines": {
     "node": ">=22.0.0"

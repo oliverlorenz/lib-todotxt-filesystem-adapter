@@ -1,4 +1,4 @@
-# lib-todotxt-filesystem-port
+# lib-todotxt-filesystem-adapter
 
 A Node.js file-system adapter that implements the `TodoTxtStorage` driven port
 of [`@oliverlorenz/lib-todotxt`](https://github.com/oliverlorenz/lib-todotxt).
@@ -18,7 +18,7 @@ Then install the adapter alongside the core library (the core is a peer
 dependency):
 
 ```bash
-npm install @oliverlorenz/lib-todotxt-filesystem-port @oliverlorenz/lib-todotxt
+npm install @oliverlorenz/lib-todotxt-filesystem-adapter @oliverlorenz/lib-todotxt
 ```
 
 ## Usage
@@ -28,7 +28,7 @@ the persistence backend:
 
 ```ts
 import { TodoTxtService } from '@oliverlorenz/lib-todotxt';
-import { FileSystemTodoTxtStorage } from '@oliverlorenz/lib-todotxt-filesystem-port';
+import { FileSystemTodoTxtStorage } from '@oliverlorenz/lib-todotxt-filesystem-adapter';
 
 const service = TodoTxtService.createInstance(
   FileSystemTodoTxtStorage.createInstance('./todo.txt'),
@@ -43,7 +43,7 @@ await service.save(guaranteed.active());
 You can also use the adapter directly against the raw `read()` / `write()` port:
 
 ```ts
-import { FileSystemTodoTxtStorage } from '@oliverlorenz/lib-todotxt-filesystem-port';
+import { FileSystemTodoTxtStorage } from '@oliverlorenz/lib-todotxt-filesystem-adapter';
 
 const storage = FileSystemTodoTxtStorage.createInstance('./todo.txt');
 
