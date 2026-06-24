@@ -1,3 +1,9 @@
+## [1.1.0](https://github.com/oliverlorenz/lib-todotxt-filesystem-adapter/compare/v1.0.0...v1.1.0) (2026-06-24)
+
+### Features
+
+* add onChanged with opt-in external file watching ([8c43308](https://github.com/oliverlorenz/lib-todotxt-filesystem-adapter/commit/8c43308c10ab9a1430fa5d20553c926042feab6a)), closes [#12](https://github.com/oliverlorenz/lib-todotxt-filesystem-adapter/issues/12)
+
 ## 1.0.0 (2026-06-22)
 
 ### Features
