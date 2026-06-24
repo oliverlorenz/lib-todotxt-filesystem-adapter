@@ -51,12 +51,44 @@ await storage.read(); // string | undefined — undefined when the file does not
 await storage.write('Call Mom @phone\nx 2011-03-03 Pay bills');
 ```
 
+### Reacting to changes
+
+`onChanged(listener)` notifies you when the document changes and returns an
+`Unsubscribe` function. Writes through the adapter always notify. External edits
+to the file on disk are only observed when watching is enabled via the second
+constructor argument (`watchExternalChanges`, default `false`) — watching is
+opt-in because it keeps an `fs.watch` handle open while listeners are subscribed.
+
+```ts
+import { FileSystemTodoTxtStorage } from '@oliverlorenz/lib-todotxt-filesystem-adapter';
+import type { TodoTxtChangeListener } from '@oliverlorenz/lib-todotxt';
+
+// Pass `true` to also surface external edits to the file.
+const storage = FileSystemTodoTxtStorage.createInstance('./todo.txt', true);
+
+const listener: TodoTxtChangeListener = (content) => {
+  // content is the new file content, or undefined if the file was removed
+  console.log('todo.txt changed:', content);
+};
+
+const unsubscribe = storage.onChanged(listener);
+
+await storage.write('Call Mom @phone'); // listener fires with 'Call Mom @phone'
+
+unsubscribe(); // stop listening; the watcher is closed once the last listener leaves
+```
+
 ### Behaviour
 
 - `read()` returns the file content as a UTF-8 string, or `undefined` when the
   file does not exist yet, so a first `write()` can create it.
 - `write(content)` writes the full content as UTF-8, replacing any existing
-  content.
+  content, then notifies `onChanged` listeners.
+- `onChanged(listener)` fires on every write through the adapter and — when
+  `watchExternalChanges` is enabled — on external edits and deletions
+  (deletion is reported as `undefined`). The watcher starts on the first
+  subscription and is torn down when the last listener unsubscribes; an
+  adapter's own writes are not double-reported.
 - Errors other than "file not found" (`ENOENT`) are re-thrown unchanged.
 
 ## Architecture
